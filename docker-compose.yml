@@ -1,0 +1,12 @@
+name: go-fish
+
+services:
+  # ── Frontend (Vite) ────────────────────────────────────────────────────────
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: go_fish_web
+    restart: unless-stopped
+    ports:
+      - "5173:80"
