@@ -5,6 +5,10 @@ import Setup from "./setup";
 
 export default function Play() {
 	const { game, ended } = useGameStore();
-	if (!game) return <Setup />;
-	return ended ? <FinalScore game={game} /> : <GameBoard game={game} />;
+	return (
+		<>
+			<title>Play | Go Fish</title>
+			{!game ? <Setup /> : ended ? <FinalScore game={game} /> : <GameBoard game={game} />}
+		</>
+	);
 }

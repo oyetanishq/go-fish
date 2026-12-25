@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import SuitGrid from "@/components/suit-grid";
 import { cardLabel, cardsInSet, isRedSet, setName, setOf, type Card } from "@/lib/cards";
 import { playerName } from "@/lib/describe";
+import { focusOnMount } from "@/lib/focus";
 import { askableCards, askableOpponents, teamMembers, teamOf, type Game } from "@/lib/game";
 import { USER, useGameStore } from "@/store/game";
 
@@ -13,7 +14,7 @@ export default function YourTurn({ game, opponent, onOpponent, endButton }: Prop
 	const active = canAsk ? mode : "claim";
 
 	return (
-		<section className="turn-panel" aria-label="Your turn">
+		<section ref={focusOnMount} tabIndex={-1} className="turn-panel" aria-label="Your turn">
 			<div className="turn-head">
 				{canAsk ? (
 					<fieldset>

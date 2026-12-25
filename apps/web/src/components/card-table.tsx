@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { cardLabel, isRedSet, setOf, type Card } from "@/lib/cards";
 import { teamOf } from "@/lib/game";
 
@@ -40,8 +41,10 @@ function askGeometry(a: Point, b: Point) {
 	const control = bend > 0 ? toward(mid, { x: CENTER, y: CENTER }, bend) : mid;
 	const start = toward(a, control, SEAT + 9);
 	const end = toward(b, control, SEAT + 25);
+	const angle = (Math.atan2(end.y - control.y, end.x - control.x) * 180) / Math.PI;
 	return {
 		path: `M ${start.x} ${start.y} Q ${control.x} ${control.y} ${end.x} ${end.y}`,
+		head: `translate(${end.x} ${end.y}) rotate(${angle})`,
 		label: { x: (start.x + 2 * control.x + end.x) / 4, y: (start.y + 2 * control.y + end.y) / 4 },
 	};
 }
@@ -78,19 +81,31 @@ export default function CardTable({ counts, label, turn, ask, selected = [], sho
 			})}
 
 			{ask && line && (
-				<g className={`ask is-${ask.state}`}>
-					<defs>
-						<marker id="ask-head" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="4" markerHeight="4" orient="auto">
-							<path d="M0 0 L10 5 L0 10 z" className="ask-head" />
-						</marker>
-					</defs>
-					<path d={line.path} className="ask-line" markerEnd="url(#ask-head)" />
-					<rect x={line.label.x - 32} y={line.label.y - 21} width="64" height="42" rx="10" className="ask-card" />
-					<text x={line.label.x} y={line.label.y + 8} className={`ask-label ${isRedSet(setOf(ask.card)) ? "is-red" : ""}`}>
-						{cardLabel(ask.card)}
-					</text>
+				<g key={`${ask.from}-${ask.to}-${ask.card}`} className={`ask is-${ask.state}`}>
+					<path d={line.path} className="ask-line" />
+					<path d="M-6 -12 L18 0 L-6 12 z" transform={line.head} className="ask-head" />
+					<AskCard card={ask.card} at={line.label} />
+					{ask.state === "hit" && (
+						<g className="ask-taken" style={flight(seats[ask.to], seats[ask.from])}>
+							<AskCard card={ask.card} at={{ x: 0, y: 0 }} />
+						</g>
+					)}
 				</g>
 			)}
 		</svg>
 	);
 }
+
+function AskCard({ card, at }: { card: Card; at: Point }) {
+	return (
+		<g className="ask-tag">
+			<rect x={at.x - 32} y={at.y - 21} width="64" height="42" rx="10" className="ask-card" />
+			<text x={at.x} y={at.y + 8} className={`ask-label ${isRedSet(setOf(card)) ? "is-red" : ""}`}>
+				{cardLabel(card)}
+			</text>
+		</g>
+	);
+}
+
+/** On a hit, the card travels from the player who had it to the player who asked. */
+const flight = (from: Point, to: Point) => ({ "--from-x": `${from.x}px`, "--from-y": `${from.y}px`, "--to-x": `${to.x}px`, "--to-y": `${to.y}px` }) as CSSProperties;

@@ -8,6 +8,15 @@ import Watch from "./watch";
 type Stage = { name: "setup" } | { name: "watch" | "quiz"; round: Round } | { name: "results"; round: Round; answers: number[][] };
 
 export default function Recall() {
+	return (
+		<>
+			<title>Recall check | Go Fish</title>
+			<RecallRound />
+		</>
+	);
+}
+
+function RecallRound() {
 	const [settings, setSettings] = useState<Settings>({ players: 6, asks: 10 });
 	const [stage, setStage] = useState<Stage>({ name: "setup" });
 	const start = () => setStage({ name: "watch", round: newRound(settings.players, settings.asks) });

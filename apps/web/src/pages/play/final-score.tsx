@@ -10,7 +10,7 @@ export default function FinalScore({ game }: { game: Game }) {
 	const [yours, theirs] = [scoreOf(game, 0), scoreOf(game, 1)];
 	const asks = game.history.filter((o) => o.kind === "ask" && o.from === 0);
 	const hits = asks.filter((o) => o.kind === "ask" && o.hit).length;
-	const lead = yours === theirs ? "It's a tie" : yours > theirs ? (game.over ? "Your team wins" : "Your team was ahead") : game.over ? "The other team wins" : "The other team was ahead";
+	const lead = yours === theirs ? (game.over ? "It's a tie" : "Scores were level") : yours > theirs ? (game.over ? "Your team wins" : "Your team was ahead") : game.over ? "The other team wins" : "The other team was ahead";
 
 	return (
 		<div className="page final">

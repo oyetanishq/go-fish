@@ -1,9 +1,13 @@
 import { Link } from "react-router";
 import CardFace from "@/components/card";
+import CardTable from "@/components/card-table";
 import { cardsInSet, type Card } from "@/lib/cards";
+import { dealCounts } from "@/lib/game";
 
 const LOW_SPADES = cardsInSet(6);
 const HIGH_HEARTS = cardsInSet(1);
+const EXAMPLE_ASK = { from: 2, to: 5, card: HIGH_HEARTS[2], state: "miss" } as const;
+const JACK = <span className="is-red">J♥</span>;
 
 function CardRow({ cards }: { cards: Card[] }) {
 	return (
@@ -18,8 +22,14 @@ function CardRow({ cards }: { cards: Card[] }) {
 export default function Rules() {
 	return (
 		<article className="page rules">
+			<title>Rules | Go Fish</title>
 			<h1>How to play Literature</h1>
 			<p className="lead">Two teams race to collect half-suits by asking each other for cards.</p>
+
+			<figure>
+				<CardTable counts={dealCounts(6)} turn={2} ask={EXAMPLE_ASK} label="Six players in a circle. Player 3 asks player 6 for the jack of hearts and misses." />
+				<figcaption>Player 3 asks player 6 for the {JACK} and misses. Blue is your team.</figcaption>
+			</figure>
 
 			<section>
 				<h2>The deck</h2>
@@ -60,11 +70,11 @@ export default function Rules() {
 
 			<section>
 				<h2>What an ask tells you</h2>
-				<p>Say player 3 asks player 6 for the J♥ and misses. Everyone now knows three things:</p>
+				<p>Say player 3 asks player 6 for the {JACK} and misses. Everyone now knows three things:</p>
 				<ul>
 					<li>Player 3 holds another high heart.</li>
-					<li>Player 3 doesn't have the J♥.</li>
-					<li>Player 6 doesn't have the J♥ either.</li>
+					<li>Player 3 doesn't have the {JACK}.</li>
+					<li>Player 6 doesn't have the {JACK} either.</li>
 				</ul>
 				<p>Remembering these is how you find out where each card is.</p>
 			</section>

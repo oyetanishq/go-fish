@@ -1,6 +1,7 @@
 import { useState } from "react";
 import CardTable from "@/components/card-table";
 import { cardLabel } from "@/lib/cards";
+import { focusOnMount } from "@/lib/focus";
 import { playerLabel, type Round } from "@/lib/recall";
 
 export default function Watch({ round, onDone }: { round: Round; onDone: () => void }) {
@@ -22,7 +23,7 @@ export default function Watch({ round, onDone }: { round: Round; onDone: () => v
 					<p className={ask.hit ? "is-hit" : "is-miss"}>{ask.hit ? "Hit. They take the card." : "Miss."}</p>
 				</div>
 				<div className="controls">
-					<button type="button" className="btn btn-primary" onClick={() => (isLast ? onDone() : setIndex(index + 1))}>
+					<button ref={focusOnMount} type="button" className="btn btn-primary" onClick={() => (isLast ? onDone() : setIndex(index + 1))}>
 						{isLast ? "Start questions" : "Next"}
 					</button>
 				</div>

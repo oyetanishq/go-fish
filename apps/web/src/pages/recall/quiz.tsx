@@ -1,5 +1,6 @@
 import { useState } from "react";
 import CardTable from "@/components/card-table";
+import { focusOnMount } from "@/lib/focus";
 import { ALL_SETS, askSentence, isCorrect, optionLabel, type Round } from "@/lib/recall";
 
 export default function Quiz({ round, onDone }: { round: Round; onDone: (answers: number[][]) => void }) {
@@ -63,7 +64,7 @@ export default function Quiz({ round, onDone }: { round: Round; onDone: (answers
 				<p className="note">
 					Question {answers.length + 1} of {round.questions.length}
 				</p>
-				<fieldset disabled={checked}>
+				<fieldset key={answers.length} ref={focusOnMount} tabIndex={-1} disabled={checked} className="question-set">
 					<legend className="question">{question.prompt}</legend>
 					<p className="note">{question.hint}</p>
 					<div className={`pills ${question.kind === "sets" ? "set-options" : ""}`}>

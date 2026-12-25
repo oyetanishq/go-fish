@@ -4,6 +4,7 @@ import CardTable, { type TableAsk } from "@/components/card-table";
 import SuitGrid from "@/components/suit-grid";
 import { cardLabel, cardsInSet } from "@/lib/cards";
 import { describeMove, describeOutcome, historyLine, playerName } from "@/lib/describe";
+import { focusOnMount } from "@/lib/focus";
 import { askableOpponents, type Game } from "@/lib/game";
 import { USER, useGameStore } from "@/store/game";
 import ScoreBoard from "./score-board";
@@ -42,29 +43,30 @@ export default function GameBoard({ game }: { game: Game }) {
 				<div className={`status ${yourTurn ? "is-your-turn" : ""}`} aria-live="polite">
 					<h2 className={last?.kind === "ask" ? (last.hit ? "is-hit" : "is-miss") : ""}>{status.title}</h2>
 					<p>{status.detail}</p>
-					{shown?.kind === "claim" && (
-						<ul className="claim-list">
-							{cardsInSet(shown.set).map((card, i) => {
-								const holder = actual?.[i] ?? shown.holders[i];
-								const wrong = holder !== shown.holders[i];
-								return (
-									<li key={card} className={wrong ? "is-miss" : ""}>
-										{cardLabel(card)}: {playerName(shown.holders[i])}
-										{wrong && `, but it was ${holder === USER ? "you" : playerName(holder)}`}
-									</li>
-								);
-							})}
-						</ul>
-					)}
 				</div>
 
 				{!yourTurn && (
 					<div className="controls">
-						<button type="button" className="btn btn-primary" onClick={next}>
+						<button ref={focusOnMount} type="button" className="btn btn-primary" onClick={next}>
 							Next
 						</button>
 						<EndButton />
 					</div>
+				)}
+
+				{shown?.kind === "claim" && (
+					<ul className="claim-list">
+						{cardsInSet(shown.set).map((card, i) => {
+							const holder = actual?.[i] ?? shown.holders[i];
+							const wrong = holder !== shown.holders[i];
+							return (
+								<li key={card} className={wrong ? "is-miss" : ""}>
+									{cardLabel(card)}: {playerName(shown.holders[i])}
+									{wrong && `, but it was ${holder === USER ? "you" : playerName(holder)}`}
+								</li>
+							);
+						})}
+					</ul>
 				)}
 
 				<section className="hand" aria-labelledby="hand-title">

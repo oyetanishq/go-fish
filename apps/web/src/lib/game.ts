@@ -33,6 +33,9 @@ export type Game = {
 
 export const PLAYER_COUNTS = [4, 6, 8, 10, 12];
 
+/** Cards each player is dealt. 48 cards don't split evenly between 10 players. */
+export const dealCounts = (players: number) => Array.from({ length: players }, (_, p) => Math.floor(DECK_SIZE / players) + (p < DECK_SIZE % players ? 1 : 0));
+
 export const teamOf = (player: number) => (player % 2) as Team;
 
 export const teamMembers = (game: Game, team: Team) => game.hands.map((_, p) => p).filter((p) => teamOf(p) === team);

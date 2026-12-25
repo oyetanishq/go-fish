@@ -6,6 +6,7 @@ const EXAMPLE_ASK = { from: 0, to: 3, card: 2, state: "asking" } as const;
 export default function Home() {
 	return (
 		<div className="home">
+			<title>Go Fish: practise Literature</title>
 			<div className="home-copy">
 				<h1>Every ask gives something away</h1>
 				<p className="lead">Practise Literature, the team version of Go Fish, one ask at a time.</p>

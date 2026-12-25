@@ -1,14 +1,12 @@
 import { useState } from "react";
 import CardTable from "@/components/card-table";
 import PillChoice from "@/components/pill-choice";
-import { DECK_SIZE } from "@/lib/cards";
-import { PLAYER_COUNTS } from "@/lib/game";
+import { PLAYER_COUNTS, dealCounts } from "@/lib/game";
 import { useGameStore } from "@/store/game";
 
 export default function Setup() {
 	const [players, setPlayers] = useState(6);
 	const start = useGameStore((s) => s.start);
-	const counts = Array.from({ length: players }, (_, p) => Math.floor(DECK_SIZE / players) + (p < DECK_SIZE % players ? 1 : 0));
 
 	return (
 		<div className="home">
@@ -28,7 +26,7 @@ export default function Setup() {
 					Start game
 				</button>
 			</form>
-			<CardTable counts={counts} label={`${players} players in a circle, with you at the bottom.`} />
+			<CardTable counts={dealCounts(players)} label={`${players} players in a circle, with you at the bottom.`} />
 		</div>
 	);
 }

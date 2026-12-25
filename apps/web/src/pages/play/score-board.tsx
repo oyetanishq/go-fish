@@ -9,7 +9,9 @@ export default function ScoreBoard({ game }: { game: Game }) {
 				{([0, 1] as const).map((team) => (
 					<div key={team} className={`score team-${team}`}>
 						<dt>{teamName(team)}</dt>
-						<dd>{scoreOf(game, team)}</dd>
+						<dd key={scoreOf(game, team)} className={scoreOf(game, team) ? "is-scored" : ""}>
+							{scoreOf(game, team)}
+						</dd>
 					</div>
 				))}
 			</dl>
