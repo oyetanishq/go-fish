@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+# Downloaded by scripts/fetch-fonts.mjs; the licence does not allow committing them
+public/fonts
 *.local
 .env
 

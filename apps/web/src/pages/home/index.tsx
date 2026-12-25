@@ -1,9 +1,12 @@
 import { Link } from "react-router";
 import CardTable from "@/components/card-table";
+import { useGameStore } from "@/store/game";
 
 const EXAMPLE_ASK = { from: 0, to: 3, card: 2, state: "asking" } as const;
 
 export default function Home() {
+	const inProgress = useGameStore((s) => s.game !== null && !s.ended);
+
 	return (
 		<div className="home">
 			<title>Go Fish: practise Literature</title>
@@ -12,7 +15,7 @@ export default function Home() {
 				<p className="lead">Practise Literature, the team version of Go Fish, one ask at a time.</p>
 				<div className="actions">
 					<Link to="/play" className="btn btn-primary">
-						Play
+						{inProgress ? "Continue" : "Play"}
 					</Link>
 					<Link to="/rules" className="btn">
 						Rules

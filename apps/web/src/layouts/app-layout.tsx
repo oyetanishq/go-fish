@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router";
+import AppNotice from "@/components/app-notice";
 import Navbar from "@/components/navbar";
 
 export default function AppLayout() {
@@ -14,6 +15,7 @@ export default function AppLayout() {
 			<main className="container">
 				<Outlet />
 			</main>
+			<AppNotice />
 		</>
 	);
 }

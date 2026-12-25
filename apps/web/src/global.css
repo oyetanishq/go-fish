@@ -6,6 +6,19 @@
 @import "./tokens.css";
 @import "./base.css";
 
+@font-face {
+	font-family: "Chillax";
+	src: url("/fonts/chillax-500.woff2") format("woff2");
+	font-weight: 500;
+	font-display: swap;
+}
+@font-face {
+	font-family: "Chillax";
+	src: url("/fonts/chillax-600.woff2") format("woff2");
+	font-weight: 600;
+	font-display: swap;
+}
+
 :root {
 	--text-home: clamp(2.4rem, 5vw, 3.75rem);
 	--color-team-0: var(--color-accent-2);
@@ -29,8 +42,20 @@ strong {
 	font-weight: 600;
 }
 
-/* Shell */
+/* Shell, kept clear of the notch and home bar when installed */
+body {
+	padding-bottom: env(safe-area-inset-bottom);
+}
+.container {
+	padding-left: max(var(--gutter), env(safe-area-inset-left));
+	padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+/* Pressing Next quickly must not zoom the page */
+:is(button, a, label) {
+	touch-action: manipulation;
+}
 .navbar {
+	padding-top: env(safe-area-inset-top);
 	border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 .navbar-inner {
@@ -76,6 +101,26 @@ strong {
 }
 .note {
 	color: var(--color-muted);
+}
+
+.notice {
+	position: fixed;
+	inset-inline: var(--space-md);
+	bottom: calc(var(--space-md) + env(safe-area-inset-bottom));
+	z-index: var(--z-toast);
+	display: flex;
+	align-items: center;
+	gap: var(--space-sm);
+	max-width: 440px;
+	margin-inline: auto;
+	padding: var(--space-xs) var(--space-xs) var(--space-sm) var(--space-md);
+	border-radius: var(--radius-card);
+	background: var(--color-ink);
+	color: var(--color-paper);
+	animation: fade-in var(--dur-short) var(--ease-out);
+}
+.notice p {
+	flex: 1;
 }
 
 /* Card-stock buttons */

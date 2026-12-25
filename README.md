@@ -1,6 +1,6 @@
 # Go Fish
 
-A practice site for Literature, the team version of Go Fish (also called Canadian Fish). You are player 1, and bots play everyone else. It runs entirely in the browser, with no API.
+A practice site for Literature, the team version of Go Fish (also called Canadian Fish). You are player 1, and bots play everyone else. It runs entirely in the browser, with no API. It can be installed on a phone and works offline.
 
 ## Running it
 
@@ -12,7 +12,20 @@ pnpm dev
 
 Other commands in `apps/web`: `pnpm build` and `pnpm lint`.
 
+The first `pnpm dev` or `pnpm build` needs internet, because it downloads the Chillax font into `public/fonts`. [Its licence](https://www.fontshare.com/licenses/itf-ffl) allows self-hosting but not sharing the files in a public repository, so they are ignored by git.
+
 To run the production build with Docker, use `docker compose up --build` and open http://localhost:5173.
+
+## Installing it on a phone
+
+Put the site online at an `https` address. On Vercel, import the repository and set the root directory to `apps/web`. Then open the address on the phone:
+
+- **iPhone:** in Safari, choose Share, then Add to Home Screen.
+- **Android:** in Chrome, open the menu, then choose Install app.
+
+Open the installed app once while online. After that it works offline, and a game in progress is saved on the phone. When a new version is published, the app offers a **Reload** button instead of updating mid-game.
+
+The service worker only runs in the production build. To test it locally, run `pnpm build` and then `pnpm preview`.
 
 ## How a game works
 
